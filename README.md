@@ -36,7 +36,6 @@ A food ordering / delivery UI built with Expo Router, NativeWind (Tailwind), Zus
 ```bash
 npm install
 ```
-
 ### 2) Configure environment variables
 
 This project uses Expo “public” env vars (they must be prefixed with `EXPO_PUBLIC_`). Create a `.env` file in the project root:
