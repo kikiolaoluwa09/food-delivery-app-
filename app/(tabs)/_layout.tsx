@@ -1,9 +1,8 @@
-import React from "react";
-import { Redirect, Tabs } from "expo-router";
 import useAuthStore from "@/store/auth.store";
-import { TabBarIconProps } from "@/type";
-import { View, Text } from "react-native";
 import cn from "clsx";
+import { Redirect, Tabs } from "expo-router";
+import React from "react";
+import { Text, View } from "react-native";
 
 // Expo vector icons
 import { Ionicons } from "@expo/vector-icons";

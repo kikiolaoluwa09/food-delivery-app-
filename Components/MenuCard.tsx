@@ -1,8 +1,8 @@
-import { View, Text, Image, Platform } from 'react-native'
-import React from 'react'
-import { MenuItem } from '@/type'
 import { appwriteConfig } from '@/lib/appwrite'
-import { TouchableOpacity } from 'react-native'
+import { MenuItem } from '@/type'
+import React from 'react'
+import { Image, Platform, Text, TouchableOpacity } from 'react-native'
+
 import { useCartStore } from '@/store/cart.store'
 
 const MenuCard = ({item: {$id,image_url, name, price}}: {item: MenuItem}) => {

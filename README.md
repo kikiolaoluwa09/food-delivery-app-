@@ -1,50 +1,82 @@
-# Welcome to your Expo app 👋
+## Food Delivery App (Expo + React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A food ordering / delivery UI built with Expo Router, NativeWind (Tailwind), Zustand state, and Appwrite for auth + data.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Email/password authentication (Sign up / Sign in)
+- Browse promo offers (home)
+- Search menu items + filter by categories
+- Cart with quantities + customization pricing summary
+- Profile screen
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- Expo (SDK 53) + React Native + TypeScript
+- Expo Router (file-based routing)
+- NativeWind (Tailwind CSS)
+- Zustand (auth + cart stores)
+- Appwrite (auth + database)
+- Sentry (error reporting)
 
-   ```bash
-   npx expo start
-   ```
+## Screenshots
 
-In the output, you'll find options to open the app in a
+![Home screen](assets/screenshots/first.png)
+![Search screen](assets/screenshots/second.png)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Getting Started
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Prerequisites
 
-## Get a fresh project
+- Node.js (LTS recommended)
+- Expo app dev tooling (this repo uses `npx expo ...`)
 
-When you're ready, run:
+### 1) Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2) Configure environment variables
 
-## Learn more
+This project uses Expo “public” env vars (they must be prefixed with `EXPO_PUBLIC_`). Create a `.env` file in the project root:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+EXPO_PUBLIC_APPWRITE_ENDPOINT=https://YOUR_APPWRITE_ENDPOINT/v1
+EXPO_PUBLIC_APPWRITE_PROJECT_ID=YOUR_APPWRITE_PROJECT_ID
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3) Run the app
 
-## Join the community
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+Helpful shortcuts:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android
+npm run ios
+npm run web
+```
+
+## Scripts
+
+- `npm run start` — start the Expo dev server
+- `npm run android` / `npm run ios` / `npm run web` — run on a specific platform
+- `npm run lint` — lint
+
+## Project Structure
+
+- `app/` — routes (Expo Router)
+  - `app/(auth)/` — Sign in / Sign up flow
+  - `app/(tabs)/` — main tabs (home, search, cart, profile)
+- `Components/` — reusable UI components
+- `store/` — Zustand stores (auth, cart)
+- `lib/` — Appwrite client + data fetching helpers
+
+## Notes
+
+- Sentry is initialized in `app/_layout.tsx`. You can remove/adjust it if you don’t want error reporting during development.
+- Menu + categories data are fetched from Appwrite (`lib/appwrite.ts`). Ensure your Appwrite project + collections exist and match the configured IDs.
+

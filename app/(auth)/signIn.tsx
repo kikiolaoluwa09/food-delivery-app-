@@ -1,6 +1,5 @@
 import { View, Text, Alert } from "react-native";
 import React, { useState } from "react";
-import { Button } from "@react-navigation/elements";
 import { Link, router } from "expo-router";
 import CustomInput from "@/Components/CustomInput";
 import CustomButton from "@/Components/CustomButton";
