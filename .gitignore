@@ -43,3 +43,6 @@ app-example
 .env.local
 
 .env.local
+
+# env files hold project settings; copy .env.example to .env
+.env
